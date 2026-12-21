@@ -1,0 +1,15 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.sqlite*
+.chroma/
+data/chroma/
+data/practice-chroma/
+data/test_students/
+evaluation/*-run*.jsonl
+*.log
+.streamlit/secrets.toml
