@@ -1,0 +1,16 @@
+{
+  "doc_id": "DEMO-REG",
+  "title": "Academic regulations",
+  "issuer": "Aldermere University (fictional) - Academic Council",
+  "authority_level": 1,
+  "doc_type": "regulation",
+  "version": "1.0",
+  "effective_from": "2024-07-01",
+  "effective_to": "",
+  "supersedes": "",
+  "scope_programmes": "ALL",
+  "scope_batches": "ALL",
+  "provenance": "documents/dev/regulations.pdf",
+  "retrieved_on": "2026-12-21",
+  "synthetic": "Y"
+}

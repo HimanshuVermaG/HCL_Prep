@@ -1,0 +1,3 @@
+doc_id,title,issuer,authority_level,doc_type,version,effective_from,effective_to,supersedes,scope_programmes,scope_batches,provenance,retrieved_on,synthetic
+DTU-MOCK-ATT-2026,Mock circular: M.Tech CSE attendance (synthetic),"Hackathon team - synthetic mock, not issued by DTU",2,circular,1.0,2026-08-01,,DTU-ORD-PG#ATTENDANCE,M.Tech CSE,2025+,documents/mock-mtech-attendance-circular.pdf,2026-12-21,Y
+DTU-MOCK-FAQ-2026,Mock help-desk FAQ: M.Tech CSE (synthetic),"Hackathon team - synthetic mock, not issued by DTU",4,faq,1.0,2026-09-15,,,M.Tech CSE,ALL,documents/mock-mtech-helpdesk-faq.pdf,2026-12-21,Y

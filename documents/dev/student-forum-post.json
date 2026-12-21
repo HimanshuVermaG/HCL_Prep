@@ -1,0 +1,16 @@
+{
+  "doc_id": "DEMO-FORUM",
+  "title": "Student council forum post",
+  "issuer": "Aldermere University (fictional) - Student Council",
+  "authority_level": 5,
+  "doc_type": "unofficial",
+  "version": "1.0",
+  "effective_from": "2026-10-01",
+  "effective_to": "",
+  "supersedes": "",
+  "scope_programmes": "ALL",
+  "scope_batches": "ALL",
+  "provenance": "documents/dev/student-forum-post.pdf",
+  "retrieved_on": "2026-12-21",
+  "synthetic": "Y"
+}

@@ -1,0 +1,16 @@
+{
+  "doc_id": "DEMO-CHANGE",
+  "title": "Exam entry amendment",
+  "issuer": "Aldermere University (fictional) - Registrar",
+  "authority_level": 2,
+  "doc_type": "circular",
+  "version": "1.0",
+  "effective_from": "2026-08-01",
+  "effective_to": "",
+  "supersedes": "DEMO-REG#7.2",
+  "scope_programmes": "B.Tech CSE",
+  "scope_batches": "2023+",
+  "provenance": "documents/dev/amendment.pdf",
+  "retrieved_on": "2026-12-21",
+  "synthetic": "Y"
+}

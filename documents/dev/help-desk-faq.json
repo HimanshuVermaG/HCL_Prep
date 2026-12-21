@@ -1,0 +1,16 @@
+{
+  "doc_id": "DEMO-FAQ",
+  "title": "Student help-desk FAQ",
+  "issuer": "Aldermere University (fictional) - Student Help Desk",
+  "authority_level": 4,
+  "doc_type": "faq",
+  "version": "1.0",
+  "effective_from": "2026-09-15",
+  "effective_to": "",
+  "supersedes": "",
+  "scope_programmes": "ALL",
+  "scope_batches": "ALL",
+  "provenance": "documents/dev/help-desk-faq.pdf",
+  "retrieved_on": "2026-12-21",
+  "synthetic": "Y"
+}
