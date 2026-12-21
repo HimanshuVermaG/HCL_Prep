@@ -13,3 +13,5 @@ data/test_students/
 evaluation/*-run*.jsonl
 *.log
 .streamlit/secrets.toml
+data/pages.jsonl
+data/.register-*

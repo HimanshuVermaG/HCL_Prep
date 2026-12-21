@@ -1,0 +1,16 @@
+{
+  "doc_id": "DEMO-HOSTEL-SCAN",
+  "title": "Hostel fee notice",
+  "issuer": "Aldermere University (fictional) - Warden, Hostel Office",
+  "authority_level": 3,
+  "doc_type": "notice",
+  "version": "1.0",
+  "effective_from": "2026-07-01",
+  "effective_to": "",
+  "supersedes": "",
+  "scope_programmes": "ALL",
+  "scope_batches": "ALL",
+  "provenance": "documents/dev/hostel-fee-notice-scan.pdf",
+  "retrieved_on": "2026-12-21",
+  "synthetic": "Y"
+}

@@ -2,6 +2,6 @@ course_code,course_name,programme,semester,credits
 CS201,Data Structures,B.Tech CSE,4,4
 CS202,Operating Systems,B.Tech CSE,4,4
 CS203,Database Systems,B.Tech CSE,4,4
-EC201,Digital Electronics,B.Tech ECE,4,4
-EC202,Signals and Systems,B.Tech ECE,4,4
-EC203,Analog Circuits,B.Tech ECE,4,4
+MCS201,Advanced Algorithms,M.Tech CSE,2,4
+MCS202,Machine Learning,M.Tech CSE,2,4
+MCS203,Distributed Systems,M.Tech CSE,2,4

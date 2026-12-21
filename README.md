@@ -3,8 +3,9 @@ HCL Hackathon Preparation
 
 [Documentation overview](Documentation/Overview.md) · [SQLite setup and import](Documentation/02_Database_and_Data_Generation.md) · [Data card](reports/data_card.md)
 
-The synthetic dataset covers 32 students across two programmes and two
-admission years, six courses, 96 attendance records and 100 exam attempts.
+The assistant targets Delhi Technological University (DTU). The synthetic dataset
+covers 32 fictional students in B.Tech CSE (2023 and 2024 entrants) and M.Tech CSE
+(2024 and 2025 entrants), six courses, 96 attendance records and 100 exam attempts.
 The guides distinguish implemented components from planned application features.
 
 ## Local setup

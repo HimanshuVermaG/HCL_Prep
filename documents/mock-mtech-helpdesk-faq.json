@@ -1,0 +1,16 @@
+{
+  "doc_id": "DTU-MOCK-FAQ-2026",
+  "title": "Mock help-desk FAQ: M.Tech CSE (synthetic)",
+  "authority_level": 4,
+  "doc_type": "faq",
+  "effective_from": "2026-09-15",
+  "supersedes": "",
+  "scope_programmes": "M.Tech CSE",
+  "scope_batches": "ALL",
+  "issuer": "Hackathon team - synthetic mock, not issued by DTU",
+  "version": "1.0",
+  "effective_to": "",
+  "provenance": "documents/mock-mtech-helpdesk-faq.pdf",
+  "retrieved_on": "2026-12-21",
+  "synthetic": "Y"
+}
