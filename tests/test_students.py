@@ -81,7 +81,7 @@ class StudentTests(unittest.TestCase):
 
     def test_reject_bad_values(self):
         cases = [("students", dict(cgpa="11")), ("students", dict(student_id="S9001")),
-                 ("attendance", dict(classes_attended="41")), ("attendance", dict(course_code="EC201")),
+                 ("attendance", dict(classes_attended="41")), ("attendance", dict(course_code="MCS201")),
                  ("results", dict(total_marks="1")), ("results", dict(result="FAIL")),
                  ("results", dict(external_marks="-1")), ("students", dict(active_backlogs="9"))]
         for table, updates in cases:

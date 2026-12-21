@@ -4,10 +4,12 @@
 
 **Current status.** The [application repository](../) contains four validated CSVs and the generator, validator, loader and tests. On a fresh checkout, use Step 2 to create it from the CSVs.
 
-| Programme | 2023 admissions | 2024 admissions | Semester 4 courses |
-|---|---:|---:|---|
-| B.Tech CSE | 8 | 8 | CS201 Data Structures, CS202 Operating Systems, CS203 Database Systems |
-| B.Tech ECE | 8 | 8 | EC201 Digital Electronics, EC202 Signals and Systems, EC203 Analog Circuits |
+| Programme | Admissions (8 each) | Results semester | Courses |
+|---|---|---:|---|
+| B.Tech CSE | 2023, 2024 | 4 | CS201 Data Structures, CS202 Operating Systems, CS203 Database Systems |
+| M.Tech CSE | 2024, 2025 | 2 | MCS201 Advanced Algorithms, MCS202 Machine Learning, MCS203 Distributed Systems |
+
+M.Tech edge cases mirror the B.Tech ones on MCS201, carried by S1017–S1024. The course codes and names are illustrative, not taken from DTU's published scheme.
 
 All 32 identities are fictional. The [data card](../reports/data_card.md) records generation settings, corrections and limitations. The [validation report](../reports/validation.txt) lists every boundary case.
 

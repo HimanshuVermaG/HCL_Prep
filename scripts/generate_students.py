@@ -37,14 +37,15 @@ def request_json(path, payload=None):
 
 def cohorts():
     for programme, courses in PLAN["courses"].items():
-        for year in (2023, 2024):
+        for year in PLAN["programmes"][programme]["batches"]:
             yield programme, year, courses
 
 
 def payload_for(index, programme, year, courses, attempt):
     start = 1001 + index * 8
+    semester = PLAN["programmes"][programme]["semester"]
     prompt = f"""Create exactly eight entirely fictional student profiles for a university software test.
-Programme {programme}, admission year {year}, semester 4 results. Rows in order S{start} through S{start+7}.
+Programme {programme}, admission year {year}, semester {semester} results. Rows in order S{start} through S{start+7}.
 Use two words for every invented full name, e.g. "Nira Velden". Use different fictional given and family names. Never use actual student records.
 Given name initials in row order: {"ABCDEFGH" if index%2==0 else "IJKLMNOP"}. Create entirely new surnames starting with {"RSTV"[index]}.
 An example of a strong student profile: {{"name":"Lina Talven","cgpa_hundredths":862,"attended":[37,36,38],"internal":[26,24,25],"external":[60,52,61]}}. Do not copy.
@@ -65,14 +66,13 @@ Python assigns IDs and guarantees edge cases, computes totals, status and backlo
 def profiles(folder, replay):
     if not replay:
         folder.mkdir(parents=True, exist_ok=True)
-        if any(folder.glob("batch*.json")):
-            raise ValueError("Generation records exist. Use --replay or a fresh --records folder.")
         digest = next(m["digest"] for m in request_json("/tags")["models"] if m["name"] == MODEL)
     for i, (programme, year, courses) in enumerate(cohorts()):
         for attempt in range(3):
             file = folder / f"batch{i+1}-attempt{attempt+1}.json"
             payload = payload_for(i, programme, year, courses, attempt)
-            if replay:
+            if replay or file.exists():
+                # Existing records are reused, never overwritten. Only missing batches call the model.
                 record = json.loads(file.read_text())
                 if record["request"] != payload:
                     raise ValueError(f"Recorded prompt or schema differs in {file.name}")
@@ -111,14 +111,17 @@ def assemble(profiles):
     names = set()
     for programme, catalogue in PLAN["courses"].items():
         for code, title in catalogue.items():
-            tables["courses"].append((code, title, programme, 4, 4))
+            tables["courses"].append((code, title, programme, PLAN["programmes"][programme]["semester"], 4))
     for group, (programme, year, catalogue) in enumerate(cohorts()):
+        info = PLAN["programmes"][programme]
+        session = year + info["semester"] // 2
         for slot in range(8):
             index = group * 8 + slot
             row = profiles[index]
             sid = f"S{1001 + index}"
             # Editorial corrections to ambiguous given names in the recorded responses.
-            name = {"Jew Kaelin": "Jev Kaelin", "Hat Tarnir": "Hali Tarnir"}.get(row.name, row.name)
+            name = {"Jew Kaelin": "Jev Kaelin", "Johk Vethin": "Jonah Vethin",
+                    "Kolv Kornin": "Kolya Kornin"}.get(row.name, row.name)
             if name.casefold() in names:
                 name += f" Demo{index + 1}"
             names.add(name.casefold())
@@ -148,15 +151,17 @@ def assemble(profiles):
                     elif internal + external < minimum:
                         external = rng.randint(minimum - internal, 70)
                     status = "PASS"
-                tables["results"].append((sid, code, f"{year+2}-MAY", "REGULAR", internal,
+                tables["results"].append((sid, code, f"{session}-MAY", "REGULAR", internal,
                                           external, internal + external, maximum, status))
                 if j == 0 and slot == 7:
                     external = rng.randint(minimum - internal, 70)
-                    tables["results"].append((sid, code, f"{year+2}-JUL", "SUPPLEMENTARY",
+                    tables["results"].append((sid, code, f"{session}-JUL", "SUPPLEMENTARY",
                                               internal, external, internal + external, maximum, "PASS"))
                 elif status != "PASS":
                     backlogs += 1
-            tables["students"].append((sid, name, programme, year, 2*(2026-year)+1, cgpa, backlogs))
+            # Snapshot in the autumn 2026 term, capped at the programme's final semester.
+            semester = min(2*(2026-year)+1, info["semesters_total"])
+            tables["students"].append((sid, name, programme, year, semester, cgpa, backlogs))
     return tables
 
 
