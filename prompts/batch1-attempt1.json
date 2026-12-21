@@ -1,0 +1,94 @@
+{
+  "request": {
+    "model": "qwen2.5:3b-instruct",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create exactly eight entirely fictional student profiles for a university software test.\nProgramme B.Tech CSE, admission year 2023, semester 4 results. Rows in order S1001 through S1008.\nUse two words for every invented full name, e.g. \"Nira Velden\". Use different fictional given and family names. Never use actual student records.\nGiven name initials in row order: ABCDEFGH. Create entirely new surnames starting with R.\nAn example of a strong student profile: {\"name\":\"Lina Talven\",\"cgpa_hundredths\":862,\"attended\":[37,36,38],\"internal\":[26,24,25],\"external\":[60,52,61]}. Do not copy.\nUse integer cgpa_hundredths between 510 and 975 (825 means 8.25). Vary student performance.\nEach of attended, internal and external must be an array of exactly three integers in this course order: {\"CS201\": \"Data Structures\", \"CS202\": \"Operating Systems\", \"CS203\": \"Database Systems\"}.\nAttendance is classes attended out of 40, usually 30 to 40. Internal is 0 to 30 and external is 0 to 70.\nUse varied plausible marks. Most students should pass (at least 40 total). Vary numbers independently by course.\nPlan these first-course cases in row order: 30 attended, 29 attended, 39 total, absent (external 0), detained (low attendance, external 0), two failed courses, 700 CGPA hundredths, failed then supplementary.\nPython assigns IDs and guarantees edge cases, computes totals, status and backlogs. Return JSON only."
+      }
+    ],
+    "stream": false,
+    "format": {
+      "$defs": {
+        "Profile": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "pattern": "^[A-Z][a-z]{2,11} [A-Z][a-z]{2,12}$",
+              "title": "Name",
+              "type": "string"
+            },
+            "cgpa_hundredths": {
+              "title": "Cgpa Hundredths",
+              "type": "integer"
+            },
+            "attended": {
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "title": "Attended",
+              "type": "array"
+            },
+            "internal": {
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "title": "Internal",
+              "type": "array"
+            },
+            "external": {
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "title": "External",
+              "type": "array"
+            }
+          },
+          "required": [
+            "name",
+            "cgpa_hundredths",
+            "attended",
+            "internal",
+            "external"
+          ],
+          "title": "Profile",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "students": {
+          "items": {
+            "$ref": "#/$defs/Profile"
+          },
+          "maxItems": 8,
+          "minItems": 8,
+          "title": "Students",
+          "type": "array"
+        }
+      },
+      "required": [
+        "students"
+      ],
+      "title": "Batch",
+      "type": "object"
+    },
+    "keep_alive": "1m",
+    "options": {
+      "temperature": 0.78,
+      "seed": 4140,
+      "num_ctx": 4096,
+      "num_predict": 1900
+    }
+  },
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "response": "{\n  \"students\": [\n    {\n      \"name\": \"Arya Ralax\",\n      \"cgpa_hundredths\": 672,\n      \"attended\": [30, 36, 39],\n      \"internal\": [22, 23, 26],\n      \"external\": [40, 50, 59]\n    },\n    {\n      \"name\": \"Brinna Ralax\",\n      \"cgpa_hundredths\": 622,\n      \"attended\": [37, 36, 38],\n      \"internal\": [25, 23, 25],\n      \"external\": [60, 52, 61]\n    },\n    {\n      \"name\": \"Cora Vailax\",\n      \"cgpa_hundredths\": 532,\n      \"attended\": [37, 35, 38],\n      \"internal\": [26, 23, 24],\n      \"external\": [60, 52, 60]\n    },\n    {\n      \"name\": \"Dale Ralax\",\n      \"cgpa_hundredths\": 742,\n      \"attended\": [39, 38, 39],\n      \"internal\": [28, 26, 27],\n      \"external\": [60, 55, 58]\n    },\n    {\n      \"name\": \"Ella Ralax\",\n      \"cgpa_hundredths\": 452,\n      \"attended\": [36, 35, 36],\n      \"internal\": [25, 24, 24],\n      \"external\": [50, 48, 54]\n    },\n    {\n      \"name\": \"Finn Ralax\",\n      \"cgpa_hundredths\": 562,\n      \"attended\": [37, 37, 38],\n      \"internal\": [26, 25, 26],\n      \"external\": [60, 54, 57]\n    },\n    {\n      \"name\": \"Ginna Ralax\",\n      \"cgpa_hundredths\": 682,\n      \"attended\": [38, 37, 39],\n      \"internal\": [27, 25, 26],\n      \"external\": [60, 55, 60]\n    },\n    {\n      \"name\": \"Herne Ralax\",\n      \"cgpa_hundredths\": 792,\n      \"attended\": [39, 38, 39],\n      \"internal\": [29, 26, 27],\n      \"external\": [60, 56, 59]\n    }\n  ]\n}",
+  "tokens": 622,
+  "created_at": "2026-12-21T13:51:56.104428Z"
+}

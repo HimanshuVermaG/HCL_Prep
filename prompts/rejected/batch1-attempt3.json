@@ -1,0 +1,95 @@
+{
+  "request": {
+    "model": "qwen2.5:3b-instruct",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create exactly eight entirely fictional student profiles for a university software test.\nProgramme B.Tech CSE, admission year 2023, semester 4 results. Rows in order S1001 through S1008.\nInvent distinct two-word names with made-up family names starting with A. Never use actual student records.\nUse integer cgpa_hundredths between 510 and 975 (825 means 8.25). Vary student performance.\nEach of attended, internal and external must be an array of exactly three integers in this course order: {\"CS201\": \"Data Structures\", \"CS202\": \"Operating Systems\", \"CS203\": \"Database Systems\"}.\nAttendance is classes attended out of 40, usually 30 to 40. Internal is 0 to 30 and external is 0 to 70.\nUse varied plausible marks. Most students should pass (at least 40 total). Vary numbers independently by course.\nPlan these first-course cases in row order: 30 attended, 29 attended, 39 total, absent (external 0), detained (low attendance, external 0), two failed courses, 700 CGPA hundredths, failed then supplementary.\nPython assigns IDs and guarantees edge cases, computes totals, status and backlogs. Return JSON only.\nThe last response failed structural checks. Supply eight complete profiles with three values per array."
+      }
+    ],
+    "stream": false,
+    "format": {
+      "$defs": {
+        "Profile": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "maxLength": 65,
+              "minLength": 3,
+              "title": "Name",
+              "type": "string"
+            },
+            "cgpa_hundredths": {
+              "title": "Cgpa Hundredths",
+              "type": "integer"
+            },
+            "attended": {
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "title": "Attended",
+              "type": "array"
+            },
+            "internal": {
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "title": "Internal",
+              "type": "array"
+            },
+            "external": {
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "title": "External",
+              "type": "array"
+            }
+          },
+          "required": [
+            "name",
+            "cgpa_hundredths",
+            "attended",
+            "internal",
+            "external"
+          ],
+          "title": "Profile",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "students": {
+          "items": {
+            "$ref": "#/$defs/Profile"
+          },
+          "maxItems": 8,
+          "minItems": 8,
+          "title": "Students",
+          "type": "array"
+        }
+      },
+      "required": [
+        "students"
+      ],
+      "title": "Batch",
+      "type": "object"
+    },
+    "keep_alive": "1m",
+    "options": {
+      "temperature": 0.65,
+      "seed": 4142,
+      "num_ctx": 4096,
+      "num_predict": 1900
+    }
+  },
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "response": "{\n  \"students\": [\n    {\n      \"name\": \"Aria\",\n      \"cgpa_hundredths\": 825,\n      \"attended\": [30, 30, 30],\n      \"internal\": [10, 10, 10],\n      \"external\": [0, 0, 0]\n    },\n    {\n      \"name\": \"Aeon\",\n      \"cgpa_hundredths\": 750,\n      \"attended\": [35, 32, 33],\n      \"internal\": [12, 10, 11],\n      \"external\": [15, 18, 17]\n    },\n    {\n      \"name\": \"Aurelius\",\n      \"cgpa_hundredths\": 800,\n      \"attended\": [33, 34, 32],\n      \"internal\": [9, 11, 10],\n      \"external\": [0, 0, 10]\n    },\n    {\n      \"name\": \"Avantika\",\n      \"cgpa_hundredths\": 775,\n      \"attended\": [31, 32, 30],\n      \"internal\": [10, 10, 9],\n      \"external\": [15, 16, 14]\n    },\n    {\n      \"name\": \"Aria\",\n      \"cgpa_hundredths\": 720,\n      \"attended\": [28, 30, 29],\n      \"internal\": [8, 9, 10],\n      \"external\": [0, 0, 0]\n    },\n    {\n      \"name\": \"Aurora\",\n      \"cgpa_hundredths\": 750,\n      \"attended\": [30, 31, 32],\n      \"internal\": [9, 10, 11],\n      \"external\": [0, 0, 15]\n    },\n    {\n      \"name\": \"Astra\",\n      \"cgpa_hundredths\": 700,\n      \"attended\": [32, 31, 30],\n      \"internal\": [8, 9, 10],\n      \"external\": [10, 0, 0]\n    },\n    {\n      \"name\": \"Astra\",\n      \"cgpa_hundredths\": 650,\n      \"attended\": [27, 28, 26],\n      \"internal\": [5, 7, 8],\n      \"external\": [0, 0, 0]\n    }\n  ]\n}",
+  "tokens": 572,
+  "created_at": "2026-12-21T13:51:13.262858Z"
+}

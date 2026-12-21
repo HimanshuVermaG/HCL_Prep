@@ -1,0 +1,12 @@
+{
+  "purpose": "Synthetic test fixtures only. These are not university rules.",
+  "attendance_percent": 75,
+  "classes_held": 40,
+  "pass_marks": 40,
+  "max_marks": 100,
+  "placement_cgpa": 7.0,
+  "courses": {
+    "B.Tech CSE": {"CS201": "Data Structures", "CS202": "Operating Systems", "CS203": "Database Systems"},
+    "B.Tech ECE": {"EC201": "Digital Electronics", "EC202": "Signals and Systems", "EC203": "Analog Circuits"}
+  }
+}

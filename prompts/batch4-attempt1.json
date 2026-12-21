@@ -1,0 +1,94 @@
+{
+  "request": {
+    "model": "qwen2.5:3b-instruct",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create exactly eight entirely fictional student profiles for a university software test.\nProgramme B.Tech ECE, admission year 2024, semester 4 results. Rows in order S1025 through S1032.\nUse two words for every invented full name, e.g. \"Nira Velden\". Use different fictional given and family names. Never use actual student records.\nGiven name initials in row order: IJKLMNOP. Create entirely new surnames starting with V.\nAn example of a strong student profile: {\"name\":\"Lina Talven\",\"cgpa_hundredths\":862,\"attended\":[37,36,38],\"internal\":[26,24,25],\"external\":[60,52,61]}. Do not copy.\nUse integer cgpa_hundredths between 510 and 975 (825 means 8.25). Vary student performance.\nEach of attended, internal and external must be an array of exactly three integers in this course order: {\"EC201\": \"Digital Electronics\", \"EC202\": \"Signals and Systems\", \"EC203\": \"Analog Circuits\"}.\nAttendance is classes attended out of 40, usually 30 to 40. Internal is 0 to 30 and external is 0 to 70.\nUse varied plausible marks. Most students should pass (at least 40 total). Vary numbers independently by course.\nPlan these first-course cases in row order: 30 attended, 29 attended, 39 total, absent (external 0), detained (low attendance, external 0), two failed courses, 700 CGPA hundredths, failed then supplementary.\nPython assigns IDs and guarantees edge cases, computes totals, status and backlogs. Return JSON only."
+      }
+    ],
+    "stream": false,
+    "format": {
+      "$defs": {
+        "Profile": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "pattern": "^[A-Z][a-z]{2,11} [A-Z][a-z]{2,12}$",
+              "title": "Name",
+              "type": "string"
+            },
+            "cgpa_hundredths": {
+              "title": "Cgpa Hundredths",
+              "type": "integer"
+            },
+            "attended": {
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "title": "Attended",
+              "type": "array"
+            },
+            "internal": {
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "title": "Internal",
+              "type": "array"
+            },
+            "external": {
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "title": "External",
+              "type": "array"
+            }
+          },
+          "required": [
+            "name",
+            "cgpa_hundredths",
+            "attended",
+            "internal",
+            "external"
+          ],
+          "title": "Profile",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "students": {
+          "items": {
+            "$ref": "#/$defs/Profile"
+          },
+          "maxItems": 8,
+          "minItems": 8,
+          "title": "Students",
+          "type": "array"
+        }
+      },
+      "required": [
+        "students"
+      ],
+      "title": "Batch",
+      "type": "object"
+    },
+    "keep_alive": "1m",
+    "options": {
+      "temperature": 0.78,
+      "seed": 4170,
+      "num_ctx": 4096,
+      "num_predict": 1900
+    }
+  },
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "response": "{\n  \"students\": [\n    {\n      \"name\": \"Iona Varaun\",\n      \"cgpa_hundredths\": 674,\n      \"attended\": [30, 31, 39],\n      \"internal\": [24, 23, 27],\n      \"external\": [0, 0, 60]\n    },\n    {\n      \"name\": \"Kera Vardar\",\n      \"cgpa_hundredths\": 686,\n      \"attended\": [33, 32, 38],\n      \"internal\": [26, 25, 28],\n      \"external\": [10, 8, 62]\n    },\n    {\n      \"name\": \"Nia Veldar\",\n      \"cgpa_hundredths\": 655,\n      \"attended\": [30, 32, 39],\n      \"internal\": [25, 24, 27],\n      \"external\": [0, 0, 59]\n    },\n    {\n      \"name\": \"Jena Vardan\",\n      \"cgpa_hundredths\": 624,\n      \"attended\": [32, 30, 38],\n      \"internal\": [24, 23, 26],\n      \"external\": [10, 12, 55]\n    },\n    {\n      \"name\": \"Ayla Varin\",\n      \"cgpa_hundredths\": 752,\n      \"attended\": [34, 33, 38],\n      \"internal\": [26, 25, 29],\n      \"external\": [16, 14, 65]\n    },\n    {\n      \"name\": \"Kira Vardan\",\n      \"cgpa_hundredths\": 727,\n      \"attended\": [33, 33, 39],\n      \"internal\": [27, 25, 28],\n      \"external\": [18, 15, 62]\n    },\n    {\n      \"name\": \"Oya Velden\",\n      \"cgpa_hundredths\": 589,\n      \"attended\": [30, 31, 39],\n      \"internal\": [24, 23, 26],\n      \"external\": [0, 0, 55]\n    },\n    {\n      \"name\": \"Aria Vardan\",\n      \"cgpa_hundredths\": 699,\n      \"attended\": [33, 34, 39],\n      \"internal\": [26, 25, 28],\n      \"external\": [18, 16, 64]\n    }\n  ]\n}",
+  "tokens": 610,
+  "created_at": "2026-12-21T13:53:16.533542Z"
+}
