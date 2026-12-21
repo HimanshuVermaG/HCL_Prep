@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS results (
     PRIMARY KEY(student_id, course_code, exam_session, exam_type)
 ) STRICT;
 
--- The future Source Register importer owns these tables. Student imports never write here.
+-- Document ingestion owns these tables. Student imports never write here.
 CREATE TABLE IF NOT EXISTS sources (
     doc_id TEXT PRIMARY KEY,
     metadata TEXT NOT NULL CHECK(json_valid(metadata))
@@ -59,4 +59,50 @@ CREATE TABLE IF NOT EXISTS rule_registry (
         (date(effective_to) IS effective_to AND effective_to >= effective_from)),
     source_doc_id TEXT NOT NULL REFERENCES sources(doc_id),
     source_section TEXT NOT NULL CHECK(length(trim(source_section)) > 0)
+) STRICT;
+
+-- Staging is separate from published sources. Only the final transaction inserts a source.
+CREATE TABLE IF NOT EXISTS uploads (
+    doc_id TEXT PRIMARY KEY,
+    sha256 TEXT NOT NULL,
+    status TEXT NOT NULL CHECK(status IN ('pending','failed','ready')),
+    media_type TEXT NOT NULL,
+    content BLOB,
+    error TEXT,
+    CHECK(status <> 'ready' OR content IS NOT NULL)
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS pages (
+    doc_id TEXT NOT NULL REFERENCES sources(doc_id),
+    page INTEGER NOT NULL CHECK(page >= 1),
+    printed_label TEXT NOT NULL,
+    original_text TEXT NOT NULL,
+    ocr INTEGER NOT NULL CHECK(ocr IN (0,1)),
+    PRIMARY KEY(doc_id,page)
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS passages (
+    chunk_id TEXT PRIMARY KEY,
+    doc_id TEXT NOT NULL REFERENCES sources(doc_id),
+    page INTEGER NOT NULL,
+    section TEXT NOT NULL,
+    original_text TEXT NOT NULL,
+    search_text TEXT NOT NULL,
+    spans TEXT NOT NULL CHECK(json_valid(spans)),
+    FOREIGN KEY(doc_id,page) REFERENCES pages(doc_id,page)
+) STRICT;
+CREATE INDEX IF NOT EXISTS passages_doc_page ON passages(doc_id,page);
+
+CREATE TABLE IF NOT EXISTS rule_evidence (
+    chunk_id TEXT PRIMARY KEY REFERENCES passages(chunk_id),
+    rule_id TEXT UNIQUE REFERENCES rule_registry(rule_id),
+    parameter TEXT NOT NULL,
+    quote TEXT NOT NULL,
+    review_reason TEXT,
+    CHECK((rule_id IS NULL) <> (review_reason IS NULL))
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS audits (
+    trace_id TEXT PRIMARY KEY,
+    record TEXT NOT NULL CHECK(json_valid(record))
 ) STRICT;
